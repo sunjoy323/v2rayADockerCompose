@@ -1,0 +1,121 @@
+version: "3.8"
+
+# 非全局透明代理模式（bridge网络）
+# 适用于 macOS / Windows 或不需要全局透明代理的场景
+#
+# 使用 profiles 控制启动哪些实例：
+#   启动全部10个：docker compose -f docker-compose-bridge.yml --profile all up -d
+#   启动前3个：docker compose -f docker-compose-bridge.yml --profile basic up -d
+#   启动前5个：docker compose -f docker-compose-bridge.yml --profile basic --profile extra up -d
+#   仅启动指定实例：docker compose -f docker-compose-bridge.yml up -d v2raya-01 v2raya-02
+
+x-common: &common
+  image: mzz2017/v2raya
+  restart: always
+  environment:
+    - V2RAYA_LOG_FILE=/tmp/v2raya.log
+    - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+
+services:
+  # ========== basic 组：实例 01-03 ==========
+  v2raya-01:
+    <<: *common
+    container_name: v2raya-01
+    profiles: ["all", "basic"]
+    ports:
+      - "2017:2017"
+      - "20170-20172:20170-20172"
+    volumes:
+      - ./data/01:/etc/v2raya
+
+  v2raya-02:
+    <<: *common
+    container_name: v2raya-02
+    profiles: ["all", "basic"]
+    ports:
+      - "2018:2017"
+      - "20173-20175:20170-20172"
+    volumes:
+      - ./data/02:/etc/v2raya
+
+  v2raya-03:
+    <<: *common
+    container_name: v2raya-03
+    profiles: ["all", "basic"]
+    ports:
+      - "2019:2017"
+      - "20176-20178:20170-20172"
+    volumes:
+      - ./data/03:/etc/v2raya
+
+  # ========== extra 组：实例 04-05 ==========
+  v2raya-04:
+    <<: *common
+    container_name: v2raya-04
+    profiles: ["all", "extra"]
+    ports:
+      - "2020:2017"
+      - "20179-20181:20170-20172"
+    volumes:
+      - ./data/04:/etc/v2raya
+
+  v2raya-05:
+    <<: *common
+    container_name: v2raya-05
+    profiles: ["all", "extra"]
+    ports:
+      - "2021:2017"
+      - "20182-20184:20170-20172"
+    volumes:
+      - ./data/05:/etc/v2raya
+
+  # ========== more 组：实例 06-10 ==========
+  v2raya-06:
+    <<: *common
+    container_name: v2raya-06
+    profiles: ["all", "more"]
+    ports:
+      - "2022:2017"
+      - "20185-20187:20170-20172"
+    volumes:
+      - ./data/06:/etc/v2raya
+
+  v2raya-07:
+    <<: *common
+    container_name: v2raya-07
+    profiles: ["all", "more"]
+    ports:
+      - "2023:2017"
+      - "20188-20190:20170-20172"
+    volumes:
+      - ./data/07:/etc/v2raya
+
+  v2raya-08:
+    <<: *common
+    container_name: v2raya-08
+    profiles: ["all", "more"]
+    ports:
+      - "2024:2017"
+      - "20191-20193:20170-20172"
+    volumes:
+      - ./data/08:/etc/v2raya
+
+  v2raya-09:
+    <<: *common
+    container_name: v2raya-09
+    profiles: ["all", "more"]
+    ports:
+      - "2025:2017"
+      - "20194-20196:20170-20172"
+    volumes:
+      - ./data/09:/etc/v2raya
+
+  v2raya-10:
+    <<: *common
+    container_name: v2raya-10
+    profiles: ["all", "more"]
+    ports:
+      - "2026:2017"
+      - "20197-20199:20170-20172"
+    volumes:
+      - ./data/10:/etc/v2raya

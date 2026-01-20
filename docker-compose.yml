@@ -1,0 +1,170 @@
+version: "3.8"
+
+# Linux 全局透明代理模式（host网络）
+# 使用 profiles 控制启动哪些实例
+# 
+# 启动示例：
+#   启动全部：docker compose --profile all up -d
+#   启动前3个：docker compose --profile basic up -d
+#   启动前5个：docker compose --profile basic --profile extra up -d
+#   仅启动主实例：docker compose up -d v2raya-01
+
+x-common: &common
+  image: mzz2017/v2raya
+  restart: always
+  privileged: true
+  network_mode: host
+  volumes:
+    - /lib/modules:/lib/modules:ro
+    - /etc/resolv.conf:/etc/resolv.conf
+
+services:
+  v2raya-01:
+    <<: *common
+    container_name: v2raya-01
+    profiles: ["all", "basic"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-01.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2017
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/01:/etc/v2raya
+
+  v2raya-02:
+    <<: *common
+    container_name: v2raya-02
+    profiles: ["all", "basic"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-02.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2018
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/02:/etc/v2raya
+
+  v2raya-03:
+    <<: *common
+    container_name: v2raya-03
+    profiles: ["all", "basic"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-03.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2019
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/03:/etc/v2raya
+
+  v2raya-04:
+    <<: *common
+    container_name: v2raya-04
+    profiles: ["all", "extra"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-04.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2020
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/04:/etc/v2raya
+
+  v2raya-05:
+    <<: *common
+    container_name: v2raya-05
+    profiles: ["all", "extra"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-05.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2021
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/05:/etc/v2raya
+
+  v2raya-06:
+    <<: *common
+    container_name: v2raya-06
+    profiles: ["all", "more"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-06.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2022
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/06:/etc/v2raya
+
+  v2raya-07:
+    <<: *common
+    container_name: v2raya-07
+    profiles: ["all", "more"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-07.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2023
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/07:/etc/v2raya
+
+  v2raya-08:
+    <<: *common
+    container_name: v2raya-08
+    profiles: ["all", "more"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-08.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2024
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/08:/etc/v2raya
+
+  v2raya-09:
+    <<: *common
+    container_name: v2raya-09
+    profiles: ["all", "more"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-09.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2025
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/09:/etc/v2raya
+
+  v2raya-10:
+    <<: *common
+    container_name: v2raya-10
+    profiles: ["all", "more"]
+    environment:
+      - V2RAYA_LOG_FILE=/tmp/v2raya-10.log
+      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
+      - V2RAYA_NFTABLES_SUPPORT=off
+      - IPTABLES_MODE=legacy
+      - V2RAYA_ADDRESS=0.0.0.0:2026
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - /etc/resolv.conf:/etc/resolv.conf
+      - ./data/10:/etc/v2raya
